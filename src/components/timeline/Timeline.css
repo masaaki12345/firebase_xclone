@@ -1,0 +1,43 @@
+.timeline{
+    flex: 0.45;
+    border-right: 1px solid var(--twitter-background);
+    overflow-y: scroll;
+}
+
+.timeline::-webkit-scrollbar{
+    display: none;
+}
+
+.timeline_header{
+    position: sticky;
+    top:0;
+    background-color: white;
+    z-index: 100;
+    border: 1px solid var(--twitter-background);
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline_header > h2{
+    font-size: 20px;
+    font-weight: 800;
+}
+
+@media (max-width: 600px) {
+    .timeline {
+        flex: 1 1 100vw;
+        min-width: 0;
+        border-right: none;
+        border-left: none;
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        max-width: 100vw;
+    }
+    .timeline_header {
+        padding: 5px 8px;
+    }
+}
+

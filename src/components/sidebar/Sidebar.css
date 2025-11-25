@@ -1,0 +1,108 @@
+.sidebar{
+    border-right: 1px solid var(--twitter-color);
+    flex: 0.2;
+    min-width: 250px;
+    margin-top:20px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.sidebar_twitterIcon{
+color: var(--twitter-color);
+font-size: 30px !important;
+margin-left: 20px;
+margin-bottom: 20px;
+}
+
+.sidebar_tweet{
+    background-color: var(--twitter-color) !important;
+    color: white !important;
+    font-weight: 900 !important;
+    border: none !important;
+    border-radius: 30px !important;
+    height: 50px !important;
+    margin-top: 20px !important;
+}
+
+.sidebarOption{
+    display: flex;
+    align-items: center;
+    cursor:pointer;
+    transition: color 0.15s ease-out;
+    margin-left: 20px;
+}
+
+.sidebarOption:hover{
+    background-color: #e8f5fe;
+    border-radius: 30px;
+    color: var(--twitter-color);
+}
+
+.sidebarOption > .MuiSvgIcon-root{
+    padding-right: 20px;
+}
+
+.sidebarOption > h2{
+    font-size: 20px;
+    margin-right: 20px;
+    font-weight: 800;
+}
+
+.sidebarOption_active{
+color: var(--twitter-color);
+}
+
+/* ハンバーガーメニュー */
+.sidebar_hamburger {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 80vw;
+        max-width: 320px;
+        min-width: 0;
+        background: #fff;
+        z-index: 1200;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+        box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+        padding: 24px 8px 8px 8px;
+        margin: 0;
+        overflow-y: auto;
+    }
+    .sidebar--open {
+        transform: translateX(0);
+    }
+    .sidebar_hamburger {
+        display: block;
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        z-index: 1300;
+    }
+    .sidebar:not(.sidebar--open) {
+        pointer-events: none;
+        opacity: 0;
+    }
+    .sidebar_twitterIcon {
+        margin-left: 0;
+        margin-bottom: 16px;
+    }
+    .sidebarOption {
+        margin-left: 0;
+    }
+}
